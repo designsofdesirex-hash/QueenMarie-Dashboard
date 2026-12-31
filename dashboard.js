@@ -137,12 +137,10 @@
     }catch(error){if(request===reportRequest)panelMessage('Google Analytics unavailable',error.message||'Please try signing in again.',{href:'/api/login',label:'Sign in again'})}
   }
   async function initAuth(){
-    const action=$('#auth-action');
     try{
       const response=await fetch('/api/session',{credentials:'same-origin',headers:{Accept:'application/json'}});
       signedIn=response.ok && !!(await response.json()).authenticated;
     }catch{signedIn=false}
-    action.hidden=signedIn;
     if(signedIn){
       const sample=document.createElement('h2');
       sample.textContent='Sample reports · fictional data';
