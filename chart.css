@@ -1,0 +1,59 @@
+﻿.queenmarie-plot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+  font-family: "DM Sans", "DM Mono", sans-serif;
+  outline: none;
+}
+.queenmarie-plot:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+.queenmarie-plot-svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.queenmarie-plot-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 5; opacity: .8; }
+.queenmarie-plot-label { fill: var(--muted); font-size: 12px; font-weight: 400; }
+.queenmarie-plot-current, .queenmarie-plot-previous {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.queenmarie-plot-current { stroke: var(--accent); stroke-width: 2.6; }
+.queenmarie-plot-previous { stroke: var(--compare); stroke-width: 1.6; stroke-dasharray: 5 5; opacity: .85; }
+.queenmarie-plot-halo { fill: var(--accent); opacity: .18; }
+.queenmarie-plot-dot { fill: var(--accent); }
+.queenmarie-plot-focus-dot { stroke: var(--layer); stroke-width: 2; }
+.queenmarie-plot-cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+.queenmarie-plot-old-dot { fill: var(--compare); stroke: var(--layer); stroke-width: 1.5; }
+.queenmarie-plot-hover { pointer-events: none; }
+.queenmarie-plot-tip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 4px);
+  background: var(--layer);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 11px;
+  box-shadow: 0 8px 24px #0005;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: normal;
+}
+.queenmarie-plot-tip[hidden] { display: none; }
+.queenmarie-plot-tip-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; overflow-wrap: anywhere; }
+.queenmarie-plot-tip-row + .queenmarie-plot-tip-row { margin-top: 5px; }
+.queenmarie-plot-tip-date { color: var(--muted); }
+.queenmarie-plot-tip-row strong { margin-left: auto; padding-left: 4px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.queenmarie-plot-tip-mark { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.queenmarie-plot-tip-mark.is-current { background: var(--accent); }
+.queenmarie-plot-tip-mark.is-previous { background: var(--compare); }
+@media (prefers-reduced-motion: reduce) {
+  .queenmarie-plot *, .queenmarie-plot *::before, .queenmarie-plot *::after { animation: none; transition: none; }
+}
